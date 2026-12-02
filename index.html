@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Optin Page sì, ma con gli attributi — Pietro Carpino</title>
+  <meta name="description" content="La landing della Masterclass Andromeda smontata blocco per blocco: cosa fa ogni pezzo, perché sta lì e come rifarlo per la tua offerta." />
+  <link rel="icon" type="image/jpeg" href="pro-pic-opt.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Brand Pietro */
+      --blu: #111547;
+      --blu-2: #1B2060;
+      --verde: #64D7A4;
+      --verde-ink: #1E9D68;          /* verde leggibile su sfondo chiaro */
+      --grigio: #EAEBED;
+      /* Pagina didattica (chiara) */
+      --bg: #F4F5F8;
+      --card: #FFFFFF;
+      --ink: #111547;
+      --ink-2: #4A4E72;
+      --line: rgba(17,21,71,0.10);
+      /* Landing (scura) */
+      --lp-card: rgba(255,255,255,0.04);
+      --lp-border: rgba(234,235,237,0.12);
+      --lp-muted: rgba(234,235,237,0.60);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .narrow { max-width: 760px; }
+
+    /* ── HERO ── */
+    .top {
+      background: var(--blu);
+      color: var(--grigio);
+      padding: 72px 0 80px;
+      text-align: center;
+    }
+    .top .eyebrow {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--verde); margin-bottom: 20px;
+    }
+    .top h1 {
+      font-size: clamp(34px, 6vw, 60px); font-weight: 900; line-height: 1.05; letter-spacing: -0.03em;
+      max-width: 760px; margin: 0 auto 24px;
+    }
+    .top h1 span { color: var(--verde); }
+    .top p.lead { font-size: 18px; color: var(--grigio); max-width: 600px; margin: 0 auto 32px; }
+    .byline {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 6px 20px 6px 6px; border-radius: 50px;
+      background: var(--blu-2); border: 1px solid rgba(100,215,164,0.30);
+      text-align: left;
+    }
+    .byline img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--verde); }
+    .byline strong { display: block; font-size: 15px; }
+    .byline span { display: block; font-size: 12px; color: var(--lp-muted); }
+
+    .index {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 40px;
+    }
+    .index a {
+      font-size: 13px; font-weight: 600; color: var(--grigio); text-decoration: none;
+      padding: 8px 14px; border-radius: 20px; border: 1px solid var(--lp-border);
+    }
+    .index a:hover { border-color: var(--verde); color: var(--verde); }
+
+    /* ── SECTIONS ── */
+    section.part { padding: 96px 0 24px; }
+    .section-tag {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--verde-ink); margin-bottom: 12px;
+    }
+    .section-title { font-size: clamp(28px, 4vw, 40px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .section-desc { font-size: 17px; color: var(--ink-2); max-width: 680px; margin-bottom: 48px; }
+
+    /* ── LANDING (riproduzione Andromeda, scura) ── */
+    .lp { font-family: 'Inter', sans-serif; color: var(--grigio); text-align: center; }
+    .lp-eyebrow {
+      font-size: 12px; font-weight: 600; color: var(--verde); letter-spacing: 0.06em; text-transform: uppercase;
+      padding-bottom: 18px; border-bottom: 1px solid rgba(234,235,237,0.08);
+    }
+    .lp-h1 { font-size: 30px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+    .lp-h1 span { color: var(--verde); }
+    .lp-visual { display: flex; flex-direction: column; align-items: center; }
+    .lp-visual img.banner {
+      display: block; width: 100%; height: auto; aspect-ratio: 16 / 6; object-fit: cover;
+      border-radius: 12px; border: 1px solid var(--lp-border);
+    }
+    .lp-author {
+      position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 10px;
+      margin-top: -28px; padding: 5px 16px 5px 5px; border-radius: 50px;
+      background: var(--blu-2); border: 1px solid rgba(100,215,164,0.30); box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      text-align: left;
+    }
+    .lp-author img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--verde); }
+    .lp-author strong { display: block; font-size: 14px; color: var(--grigio); }
+    .lp-author span { display: block; font-size: 11px; color: var(--lp-muted); }
+    .lp-sub { font-size: 16px; line-height: 1.6; color: var(--grigio); }
+    .lp-form { text-align: left; background: var(--lp-card); border: 1px solid var(--lp-border); border-radius: 14px; padding: 20px; }
+    .lp-form label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px; }
+    .lp-input {
+      display: flex; align-items: center; width: 100%; height: 44px; padding: 0 14px; margin-bottom: 12px;
+      border: 1px solid rgba(255,255,255,0.35); border-radius: 10px; background: rgba(255,255,255,0.06);
+      font-size: 15px; color: rgba(255,255,255,0.5);
+    }
+    .lp-input:last-child { margin-bottom: 0; }
+    .lp-input.phone { padding: 0; }
+    .lp-input.phone b {
+      height: 100%; display: flex; align-items: center; padding: 0 12px; color: #fff; font-weight: 600;
+      background: rgba(255,255,255,0.10); border-right: 1px solid rgba(255,255,255,0.35); border-radius: 10px 0 0 10px;
+    }
+    .lp-input.phone i { font-style: normal; padding-left: 12px; }
+    .lp-btn {
+      display: block; width: 100%; padding: 14px; border: none; border-radius: 10px;
+      background: var(--verde); color: var(--blu); font: 700 16px 'Inter', sans-serif;
+      box-shadow: 0 0 24px rgba(100,215,164,0.30); cursor: default;
+    }
+    .lp-micro { font-size: 12px; color: rgba(234,235,237,0.45); margin-top: 10px; line-height: 1.5; }
+    .lp-micro u { text-decoration: underline; }
+    .lp-bullets { text-align: left; }
+    .lp-bullets div { display: flex; gap: 12px; padding: 8px 0; font-size: 15px; line-height: 1.5; }
+    .lp-bullets div::before { content: '→'; color: var(--verde); font-weight: 700; }
+    .lp-trust { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .lp-trust div { background: var(--lp-card); border: 1px solid var(--lp-border); border-radius: 12px; padding: 14px 10px; }
+    .lp-trust b { display: block; font-size: 20px; font-weight: 800; color: var(--verde); }
+    .lp-trust span { font-size: 11px; color: var(--lp-muted); line-height: 1.4; display: block; }
+    .lp-program { text-align: left; }
+    .lp-program h4 { text-align: center; font-size: 12px; font-weight: 600; color: var(--lp-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .lp-program div { display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(234,235,237,0.08); font-size: 14px; font-weight: 600; }
+    .lp-program div:last-child { border-bottom: none; }
+    .lp-program em {
+      font-style: normal; width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      background: rgba(100,215,164,0.10); border: 1px solid rgba(100,215,164,0.25); color: var(--verde); font-size: 12px; font-weight: 700;
+    }
+    .lp-bio { display: flex; gap: 14px; text-align: left; align-items: flex-start; background: var(--lp-card); border: 1px solid var(--lp-border); border-radius: 14px; padding: 16px; }
+    .lp-bio img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .lp-bio strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .lp-bio p { font-size: 13px; line-height: 1.55; color: var(--grigio); }
+    .lp-footer { font-size: 11px; color: rgba(234,235,237,0.30); border-top: 1px solid rgba(234,235,237,0.08); padding-top: 16px; }
+
+    /* ── PARTE 01: griglia dissezionata ── */
+    .dissect { display: grid; grid-template-columns: 1fr 440px 1fr; column-gap: 40px; }
+    .drow { display: contents; }
+    .annot { display: flex; align-items: center; }
+    .annot.left { justify-content: flex-end; text-align: right; }
+    .annot.right { justify-content: flex-start; text-align: left; }
+    .callout { max-width: 250px; }
+    .callout b { display: block; font-size: 13px; font-weight: 800; color: var(--verde-ink); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px; }
+    .callout span { font-size: 15px; color: var(--ink); line-height: 1.45; }
+    .lblock { position: relative; background: var(--blu); padding: 14px 28px; }
+    .lblock.first { padding-top: 28px; border-radius: 20px 20px 0 0; }
+    .lblock.last { padding-bottom: 28px; border-radius: 0 0 20px 20px; }
+    .num {
+      position: absolute; top: 12px; left: -16px; z-index: 2;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--verde); color: var(--blu); font-size: 13px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 4px var(--bg); text-decoration: none;
+    }
+    .num.r { left: auto; right: -16px; }
+    a.num:hover { transform: scale(1.08); }
+
+    /* ── PARTE 02: pulita ── */
+    .clean { max-width: 440px; margin: 0 auto; background: var(--blu); border-radius: 20px; padding: 28px; box-shadow: 0 30px 60px rgba(17,21,71,0.25); }
+    .clean > * + * { margin-top: 20px; }
+
+    /* ── PRINCIPIO ── */
+    .principle {
+      background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--verde);
+      border-radius: 16px; padding: 32px; margin: 0 0 24px;
+    }
+    .principle h3 { font-size: 22px; font-weight: 800; margin-bottom: 12px; line-height: 1.3; }
+    .principle p { color: var(--ink-2); }
+    .principle p + p { margin-top: 10px; }
+
+    .rule {
+      margin-top: 18px; padding: 14px 18px; border-radius: 12px;
+      background: rgba(100,215,164,0.12); border: 1px solid rgba(100,215,164,0.35);
+    }
+    .rule b { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--verde-ink); margin-bottom: 4px; }
+    .rule span { font-size: 15px; font-weight: 600; color: var(--ink); }
+
+    /* ── PARTE 03: blocchi esplosi ── */
+    .ex-row {
+      display: grid; grid-template-columns: 1fr 400px; gap: 56px; align-items: start;
+      padding: 56px 0; border-top: 1px solid var(--line);
+    }
+    .ex-num { font-size: 13px; font-weight: 800; color: var(--verde-ink); letter-spacing: 0.1em; margin-bottom: 6px; }
+    .ex-title { font-size: 28px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 4px; }
+    .ex-sub { font-size: 17px; font-weight: 600; color: var(--ink-2); margin-bottom: 16px; }
+    .ex-body p { color: var(--ink-2); }
+    .ex-body p + p { margin-top: 10px; }
+    .ex-body strong { color: var(--ink); }
+    .demo { background: var(--blu); border-radius: 16px; padding: 24px; box-shadow: 0 20px 40px rgba(17,21,71,0.18); }
+    .demo > * + * { margin-top: 16px; }
+    .tpl {
+      margin-top: 16px; background: var(--card); border: 1px dashed rgba(17,21,71,0.25); border-radius: 12px; padding: 16px 18px;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; color: var(--ink);
+    }
+    .tpl small { display: block; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 6px; }
+    .tpl em { font-style: normal; background: rgba(100,215,164,0.22); padding: 1px 4px; border-radius: 4px; }
+    .tpl-note { font-size: 13px; color: var(--ink-2); margin-top: 10px; }
+
+    .err-list { margin-top: 14px; display: grid; gap: 8px; }
+    .err-list div { font-size: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+    .err-list code { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: rgba(17,21,71,0.06); padding: 1px 5px; border-radius: 4px; }
+    .err-list span { color: #C2410C; }
+
+    /* ── PARTE 04: thank you page ── */
+    .typ-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .typ-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .typ-card .ex-num { margin-bottom: 4px; }
+    .typ-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+    .typ-card p { font-size: 15px; color: var(--ink-2); }
+    .typ-card blockquote {
+      margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--blu); color: var(--grigio);
+      font-size: 14px; line-height: 1.55;
+    }
+    .typ-card blockquote b { color: var(--verde); }
+
+    /* ── PARTE 05: dietro le quinte ── */
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-bottom: 40px; }
+    .flow-step { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-right: 28px; }
+    .flow-step:last-child { margin-right: 0; }
+    .flow-step:not(:last-child)::after {
+      content: '→'; position: absolute; right: -23px; top: 50%; transform: translateY(-50%);
+      font-weight: 800; color: var(--verde-ink); font-size: 18px;
+    }
+    .flow-step b { display: block; font-size: 15px; margin-bottom: 4px; }
+    .flow-step span { font-size: 13px; color: var(--ink-2); line-height: 1.45; display: block; }
+    .flow-step code, .bs code { font-family: 'JetBrains Mono', monospace; font-size: 12px; background: rgba(100,215,164,0.18); padding: 1px 5px; border-radius: 4px; }
+    .bs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .bs { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .bs h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+    .bs ul { list-style: none; }
+    .bs li { font-size: 14px; color: var(--ink-2); padding: 6px 0 6px 18px; position: relative; line-height: 1.5; }
+    .bs li::before { content: ''; position: absolute; left: 0; top: 13px; width: 7px; height: 7px; border-radius: 50%; background: var(--verde); }
+    .bs li strong { color: var(--ink); }
+
+    .checklist { margin-top: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 28px; }
+    .checklist h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+    .checklist label { display: flex; gap: 12px; align-items: flex-start; padding: 7px 0; font-size: 15px; cursor: pointer; }
+    .checklist input { margin-top: 5px; accent-color: var(--verde-ink); width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* ── PARTE 06: prompt ── */
+    .prompt-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .prompt-meta span { font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 28px; }
+    .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+    .step em { font-style: normal; display: inline-flex; width: 30px; height: 30px; border-radius: 50%; background: var(--verde); color: var(--blu); font-weight: 800; font-size: 13px; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .step b { display: block; font-size: 16px; margin-bottom: 4px; }
+    .step span { font-size: 14px; color: var(--ink-2); }
+    .prompt-box { background: var(--blu); border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px rgba(17,21,71,0.25); }
+    .prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--lp-border); }
+    .prompt-head b { color: var(--grigio); font-size: 14px; }
+    .copy-btn {
+      border: none; border-radius: 10px; padding: 10px 18px; cursor: pointer;
+      background: var(--verde); color: var(--blu); font: 700 14px 'Inter', sans-serif;
+    }
+    .copy-btn:hover { box-shadow: 0 0 24px rgba(100,215,164,0.45); }
+    .prompt-box pre {
+      margin: 0; padding: 22px; max-height: 520px; overflow: auto;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.65; color: var(--grigio); white-space: pre-wrap;
+    }
+
+    footer.site { margin-top: 96px; padding: 32px 0 48px; border-top: 1px solid var(--line); text-align: center; font-size: 13px; color: var(--ink-2); }
+    footer.site a { color: var(--ink-2); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .dissect { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .annot { display: none; }
+      .ex-row { grid-template-columns: 1fr; gap: 28px; }
+      .flow { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
+      .flow-step:nth-child(2) { margin-right: 0; }
+      .flow-step:nth-child(2)::after { display: none; }
+      .bs-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .top { padding: 56px 0 64px; }
+      section.part { padding-top: 72px; }
+      .typ-grid, .steps { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr; }
+      .flow-step { margin-right: 0; }
+      .flow-step::after { display: none; }
+      .lblock { padding: 12px 26px; }
+      .num { left: -10px; } .num.r { right: -10px; }
+      .demo, .clean { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<header class="top">
+  <div class="container">
+    <div class="eyebrow">Guida per gli studenti · Mentor</div>
+    <h1>Optin Page sì, ma <span>con gli attributi</span></h1>
+    <p class="lead">La landing della Masterclass Andromeda smontata pezzo per pezzo: cosa fa ogni blocco, perché sta lì e come rifarlo per la tua offerta.</p>
+    <div class="byline">
+      <img src="pro-pic-opt.jpg" alt="Pietro Carpino" width="48" height="48" />
+      <div><strong>di Pietro Carpino</strong><span>Meta Advertiser da 10+ anni · $1.8M gestiti</span></div>
+    </div>
+    <nav class="index">
+      <a href="#parte-1">01 · La landing dissezionata</a>
+      <a href="#parte-2">02 · La landing pulita</a>
+      <a href="#parte-3">03 · Gli 11 blocchi</a>
+      <a href="#parte-4">04 · Thank you page</a>
+      <a href="#parte-5">05 · Dietro le quinte</a>
+      <a href="#parte-6">06 · Costruisci la tua</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════ PARTE 01 ══════════ -->
+<section class="part" id="parte-1">
+  <div class="container">
+    <div class="section-tag">Parte 01 · La landing dissezionata</div>
+    <h2 class="section-title">Questa è la landing. Vediamo ogni pezzo.</h2>
+    <p class="section-desc">Sotto trovi la landing vera della Masterclass Andromeda, quella che gira sulle mie campagne. Ogni cerchio verde è un blocco: le note a lato ti dicono cosa fa. Clicca un numero per andare alla spiegazione completa.</p>
+
+    <div class="dissect" id="dissect"></div>
+  </div>
+</section>
+
+<!-- ══════════ PARTE 02 ══════════ -->
+<section class="part" id="parte-2">
+  <div class="container">
+    <div class="section-tag">Parte 02 · La landing pulita</div>
+    <h2 class="section-title">Tolti i numeri, ecco come la vede l'utente.</h2>
+    <p class="section-desc">Stessa landing, senza note. Una colonna, nessun menu, un solo obiettivo: compilare il form. Su mobile il bottone si vede senza scrollare.</p>
+    <div class="clean lp" id="clean"></div>
+  </div>
+</section>
+
+<!-- ══════════ PARTE 03 ══════════ -->
+<section class="part" id="parte-3">
+  <div class="container">
+    <div class="section-tag">Parte 03 · Gli 11 blocchi esplosi</div>
+    <h2 class="section-title">Adesso entriamo dentro ogni blocco.</h2>
+    <p class="section-desc">Per ogni blocco: cosa fa, perché serve, la regola da non sbagliare e lo schema da riempire con la tua offerta. Gli esempi sono i testi reali della landing Andromeda.</p>
+
+    <div class="principle">
+      <h3>Principio fondamentale: il form si vede senza scrollare.</h3>
+      <p>"Above the fold" è la parte di pagina visibile appena si apre, senza muovere il dito. Su mobile sono circa 640–750 pixel di altezza, su un portatile circa 680. Chi arriva da un annuncio decide lì se restare.</p>
+      <p>Nella landing Andromeda i blocchi da 01 a 06 (barra, titolo, banner con badge, sottotitolo, form, bottone) stanno tutti nel primo schermo. Tutto il resto vive sotto e serve a chi vuole un'ultima conferma prima di iscriversi.</p>
+      <div class="rule"><b>Regola</b><span>Se il form scende sotto la piega, recupera spazio (padding, altezza del banner, dimensione del titolo). Non togliere blocchi e non passare a due colonne.</span></div>
+    </div>
+
+    <div id="explode"></div>
+  </div>
+</section>
+
+<!-- ══════════ PARTE 04 ══════════ -->
+<section class="part" id="parte-4">
+  <div class="container">
+    <div class="section-tag">Parte 04 · La thank you page</div>
+    <h2 class="section-title">Dopo il form il lavoro non è finito.</h2>
+    <p class="section-desc">La thank you page si apre subito dopo l'iscrizione. Conferma, porta la persona al passo successivo e fa arrivare le email in posta in arrivo. È anche l'unica pagina dove scatta l'evento Lead di Meta: per questo non va indicizzata su Google.</p>
+
+    <div class="typ-grid">
+      <div class="typ-card">
+        <div class="ex-num">TYP 01</div>
+        <h3>Conferma</h3>
+        <p>Rassicura che l'iscrizione è andata e rinforza la scelta appena fatta. Spunta, titolo breve, una frase.</p>
+        <blockquote>Fatto, <b>sei dentro!</b><br>Hai fatto una delle cose più intelligenti che possa fare chi lavora con le Meta Ads: ricevere contenuti reali, senza filtri, da chi ci lavora ogni giorno.</blockquote>
+      </div>
+      <div class="typ-card">
+        <div class="ex-num">TYP 02</div>
+        <h3>Regalo: il passo successivo</h3>
+        <p>Sfrutta il momento di massimo interesse per portare la persona su un canale diretto. Una sola azione, un bottone.</p>
+        <blockquote><b>🎁 PS: ho un regalo per te</b><br>Scrivimi "Newsletter" in DM su Instagram per scoprirlo.<br><br>Bottone → apre direttamente la chat (<code style="font-family:'JetBrains Mono',monospace;font-size:12px">ig.me/m/tuo-handle</code>)</blockquote>
+      </div>
+      <div class="typ-card">
+        <div class="ex-num">TYP 03</div>
+        <h3>Istruzioni per l'email</h3>
+        <p>Se la prima email finisce in spam, la sequenza si perde. Dì dove cercarla e chiedi di rispondere.</p>
+        <blockquote><b>💡 IMPORTANTE: non trovi la mia email?</b><br>Dai un'occhiata anche nella casella SPAM o Promozioni. Per ricevere tutti gli aggiornamenti, rispondi alla prima mail, anche con un semplice "Ciao".</blockquote>
+      </div>
+      <div class="typ-card">
+        <div class="ex-num">TYP 04</div>
+        <h3>Firma</h3>
+        <p>Chiude da persona a persona. Foto rotonda e un saluto breve. Sotto, lo stesso footer della landing.</p>
+        <blockquote>A presto,<br><b>Pietro.</b></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PARTE 05 ══════════ -->
+<section class="part" id="parte-5">
+  <div class="container">
+    <div class="section-tag">Parte 05 · Dietro le quinte</div>
+    <h2 class="section-title">Quello che l'utente non vede.</h2>
+    <p class="section-desc">Una landing bella senza questi collegamenti è un form che non porta da nessuna parte. Ecco come ogni iscrizione diventa un contatto nel CRM e un segnale utile per l'algoritmo.</p>
+
+    <div class="flow">
+      <div class="flow-step"><b>Form</b><span>Valida i dati, genera un codice univoco del lead e invia tutto a Zapier.</span></div>
+      <div class="flow-step"><b>Zapier</b><span>Catch Hook riceve i dati, li passa al CRM.</span></div>
+      <div class="flow-step"><b>CRM</b><span>Crea il contatto e aggiunge il tag <code>src-andromeda</code>.</span></div>
+      <div class="flow-step"><b>Sequenza email</b><span>Il tag fa partire il workflow con le 6 lezioni.</span></div>
+    </div>
+
+    <div class="bs-grid">
+      <div class="bs">
+        <h3>Collegamento al CRM</h3>
+        <ul>
+          <li>Zapier: trigger <strong>Webhooks → Catch Hook</strong>, azione <strong>LeadConnector → Create/Update Contact</strong>.</li>
+          <li>Mappa nome, cognome, email, telefono, UTM.</li>
+          <li><strong>Attiva lo Zap</strong> dopo il test: uno Zap spento non crea contatti.</li>
+          <li>Consigliato: filtro in Zapier che fa passare solo telefoni che iniziano con <code>+393</code>.</li>
+        </ul>
+      </div>
+      <div class="bs">
+        <h3>Tracciamento Meta</h3>
+        <ul>
+          <li><strong>PageView</strong> su landing e thank you page.</li>
+          <li><strong>Lead</strong> solo sulla thank you page, una volta per iscrizione, con un event ID univoco.</li>
+          <li><strong>Advanced matching</strong>: email, telefono, nome e cognome passati al Pixel.</li>
+          <li>Campagna con obiettivo Lead e <strong>UTM</strong> su ogni annuncio.</li>
+        </ul>
+      </div>
+      <div class="bs">
+        <h3>Pubblicazione</h3>
+        <ul>
+          <li>Codice su <strong>GitHub</strong>, pubblicato da <strong>Vercel</strong> a ogni modifica.</li>
+          <li>Nel DNS del dominio: <strong>CNAME</strong> del sottodominio verso Vercel (più un TXT di verifica, se richiesto).</li>
+          <li>HTTPS automatico quando Vercel mostra "Valid Configuration".</li>
+          <li>Privacy e Cookie Policy linkate nel form e nel footer.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="checklist">
+      <h3>Test prima di accendere le campagne</h3>
+      <label><input type="checkbox" /> Il form blocca nomi finti, email sbagliate e numeri non validi</label>
+      <label><input type="checkbox" /> Il contatto arriva nel CRM con il tag giusto</label>
+      <label><input type="checkbox" /> Arriva la prima email (controlla anche SPAM e Promozioni)</label>
+      <label><input type="checkbox" /> In Gestione eventi compare un solo Lead, con i dati del cliente</label>
+      <label><input type="checkbox" /> Ricaricando la thank you page non parte un secondo Lead</label>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PARTE 06 ══════════ -->
+<section class="part" id="parte-6">
+  <div class="container narrow" style="max-width:1080px">
+    <div class="section-tag">Parte 06 · Costruisci la tua</div>
+    <h2 class="section-title">Adesso tocca a te. Copia il prompt.</h2>
+    <p class="section-desc">Incollalo in Claude. Prima ti fa le domande giuste, una alla volta. Poi scrive il copy dei blocchi. Infine ti dà le due pagine pronte da pubblicare.</p>
+
+    <div class="steps">
+      <div class="step"><em>1</em><b>Rispondi alle domande</b><span>Una alla volta: offerta, target, problema, risultato, curiosità, credibilità.</span></div>
+      <div class="step"><em>2</em><b>Approva il copy</b><span>Ricevi il testo di ogni blocco della landing e della thank you page. Correggi prima di andare avanti.</span></div>
+      <div class="step"><em>3</em><b>Ricevi le pagine</b><span>index.html e grazie.html, con form validato, Zapier e Pixel già predisposti.</span></div>
+    </div>
+
+    <div class="prompt-box">
+      <div class="prompt-head"><b>Prompt landing opt-in · Metodo Pietro Carpino</b><button class="copy-btn" id="copy-btn">Copia il prompt</button></div>
+<pre id="prompt">Sei un copywriter e sviluppatore esperto di landing opt-in per campagne Meta Ads.
+
+Conosci la struttura di una landing opt-in che converte. Gli 11 blocchi, in ordine:
+1. BARRA SUPERIORE: a chi è rivolta la pagina, in una riga
+2. TITOLO: il nome dell'offerta, con la parola chiave evidenziata
+3. BANNER + BADGE AUTORE: immagine dell'offerta e volto di chi la propone, con una riga di credibilità
+4. SOTTOTITOLO: formato (cosa ricevi, come, quanto) + beneficio
+5. FORM: Nome e Cognome, La tua miglior email, Cellulare (+39 fisso)
+6. BOTTONE + MICRO-RASSICURAZIONE: verbo + cosa ottieni; sotto, privacy e niente spam
+7. BULLET DI CURIOSITÀ: 3 punti che accennano senza svelare
+8. NUMERI: 4 numeri veri e verificabili
+9. PROGRAMMA: l'elenco numerato dei contenuti che si ricevono
+10. BIO AUTORE: foto, nome, due frasi
+11. SECONDO BOTTONE: riporta al form
+I blocchi 1-6 devono stare nel primo schermo, senza scrollare, su mobile e desktop.
+
+E la thank you page in 4 blocchi: conferma, regalo/passo successivo, istruzioni per l'email (spam + rispondi alla prima mail), firma.
+
+# IL TUO COMPITO
+Aiutarmi a costruire la mia landing opt-in e la thank you page.
+
+# REGOLA CRITICA
+Prima di scrivere qualsiasi testo, fammi queste domande UNA ALLA VOLTA, aspettando la mia risposta prima di passare alla successiva:
+1. Cosa regali con questo opt-in? Formato (email, video, PDF, masterclass), quante parti, in quanto tempo arriva.
+2. A chi è rivolto? Ruolo, livello di esperienza, situazione attuale. Non accettare risposte generiche come "imprenditori".
+3. Qual è il problema che vive oggi, con le parole che userebbe lui?
+4. Cosa sa fare o cosa capisce dopo aver consumato il contenuto? Concreto.
+5. Quali sono i titoli dei contenuti (es. le lezioni) e le 3 cose più sorprendenti che ci sono dentro?
+6. Chi sei e perché ascoltarti? Fino a 4 numeri veri e verificabili + una frase su cosa fai oggi.
+7. Qual è il passo successivo che vuoi proporre nella thank you page (DM Instagram, chiamata, community...)?
+8. Dati tecnici: ragione sociale e partita IVA, link Privacy e Cookie Policy, colori e font del brand, ID del Meta Pixel, URL del webhook Zapier, tag del CRM.
+
+# PASSO 1: COPY
+Quando ho risposto a tutto, scrivimi il copy di ogni blocco della landing e della thank you page, con il nome del blocco davanti. Aspetta la mia approvazione.
+
+# PASSO 2: LE PAGINE
+Dopo l'approvazione crea due file, index.html e grazie.html, in HTML, CSS e JavaScript puro (niente framework):
+- Una sola colonna anche su desktop, mobile-first.
+- Il bottone del form deve essere visibile senza scrollare su telefoni da 640 a 800 px di altezza e su un portatile 1366x680.
+- Validazione nel browser: nome e cognome reali (almeno due parole, niente test/prova/asd, niente sequenze da tastiera o lettere ripetute, nome diverso dal cognome); email valida; cellulare italiano con +39 fisso, che inizia con 3, 9-10 cifre, niente numeri ripetuti o in sequenza. Errore sotto il campo, in rosso, con un messaggio chiaro.
+- All'invio: genera un event_id univoco, invia a Zapier nome, cognome, email, telefono con +39, event_id e UTM (timeout 4 secondi), salva email/telefono/nome/cognome in sessionStorage, poi vai su grazie.html?lead=event_id.
+- Meta Pixel: PageView su entrambe le pagine; Lead solo su grazie.html se c'è ?lead=, con eventID = event_id, una sola volta, poi togli il parametro dall'URL. Advanced matching con i dati salvati.
+- grazie.html con noindex.
+- Immagini con width e height dichiarate, testi importanti in bianco se lo sfondo è scuro.
+
+Alla fine dimmi come testare form, Zapier e Pixel prima di pubblicare.</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    Hiros SHPK - M51309006G ·
+    <a href="https://www.iubenda.com/privacy-policy/82641977" target="_blank" rel="noopener">Privacy Policy</a> ·
+    <a href="https://www.iubenda.com/privacy-policy/82641977/cookie-policy" target="_blank" rel="noopener">Cookie Policy</a>
+  </div>
+</footer>
+
+<script>
+  // ── I blocchi della landing Andromeda (usati in Parte 01, 02 e 03) ──
+  const BLOCKS = [
+    { id: 'eyebrow', name: 'Barra superiore', note: 'Chi legge deve riconoscersi in 5 secondi.',
+      html: '<div class="lp-eyebrow">Per Meta Advertiser che vogliono restare aggiornati</div>' },
+    { id: 'titolo', name: 'Titolo', note: 'Il nome dell\'offerta, uguale a quello dell\'annuncio.',
+      html: '<div class="lp-h1">Masterclass Gratuita <span>ANDROMEDA</span></div>' },
+    { id: 'visual', name: 'Banner + badge autore', note: 'Un\'immagine per l\'offerta, un volto per la fiducia.',
+      html: '<div class="lp-visual"><img class="banner" src="img-andromeda-2-opt.jpg" alt="Meta Andromeda" width="827" height="465" /><div class="lp-author"><img src="pro-pic-opt.jpg" alt="Pietro Carpino" width="48" height="48" /><div><strong>Pietro Carpino</strong><span>Meta Advertiser da 10+ anni · $1.8M gestiti</span></div></div></div>' },
+    { id: 'sottotitolo', name: 'Sottotitolo', note: 'Formato + beneficio, in una frase.',
+      html: '<p class="lp-sub">6 lezioni via email per capire cosa è cambiato davvero con il nuovo algoritmo Meta Ads e come adattare le tue campagne.</p>' },
+    { id: 'form', name: 'Form', note: 'Tre campi, validati. I dati finti non passano.',
+      html: '<div class="lp-form"><label>Nome e Cognome</label><div class="lp-input">Mario Rossi</div><label>La tua miglior email</label><div class="lp-input">nome@esempio.com</div><label>Cellulare</label><div class="lp-input phone"><b>🇮🇹 +39</b><i>347 512 8890</i></div></div>' },
+    { id: 'cta', name: 'Bottone + rassicurazione', note: 'Verbo + cosa ottieni. Sotto, spegni la paura dello spam.',
+      html: '<div><button class="lp-btn" type="button" tabindex="-1">Inviami la 1ª Lezione →</button><p class="lp-micro">Iscrivendoti accetti la <u>Privacy Policy</u>. Niente spam — solo contenuti utili. Cancellazione in un click.</p></div>' },
+    { id: 'curiosita', name: 'Bullet di curiosità', note: 'Accendono la curiosità senza svelare la risposta.',
+      html: '<div class="lp-bullets"><div>Cosa cambia davvero, a livello di struttura campagne, con l\'arrivo di Andromeda</div><div>Perché molte campagne stanno perdendo performance senza un motivo apparente — e cosa controllare prima di alzare il budget</div><div>Il protocollo di struttura campagne che uso con i miei studenti per adattarsi al nuovo algoritmo</div></div>' },
+    { id: 'numeri', name: 'Numeri', note: 'Prove concrete al posto degli aggettivi.',
+      html: '<div class="lp-trust"><div><b>$1.8M</b><span>gestiti in Meta Ads</span></div><div><b>10+ anni</b><span>di esperienza come Meta Advertiser</span></div><div><b>90 studenti</b><span>affiancati 1to1 (+€600k gestiti in affiancamento)</span></div><div><b>15 nicchie</b><span>scalate con risultati reali</span></div></div>' },
+    { id: 'programma', name: 'Programma', note: 'Cosa arriverà nella casella email, lezione per lezione.',
+      html: '<div class="lp-program"><h4>A cosa accederai</h4><div><em>1</em>Perché Meta ha creato Andromeda?</div><div><em>2</em>Come lavora Andromeda e cosa cambia per te?</div><div><em>3</em>Le 3 cose che devi smettere di fare subito con Andromeda</div><div><em>4</em>Come adattare le tue campagne ad Andromeda?</div><div><em>5</em>Cosa rischi se non resti al passo?</div><div><em>6</em>Protocollo Andromeda + Struttura Campagne</div></div>' },
+    { id: 'bio', name: 'Bio autore', note: 'L\'ultima conferma umana, e il ponte verso il servizio a pagamento.',
+      html: '<div class="lp-bio"><img src="pro-pic-opt.jpg" alt="Pietro Carpino" width="52" height="52" /><div><strong>Pietro Carpino</strong><p>Media buyer e Meta Advertiser da oltre 10 anni. Ho gestito $1.8M con il mio team in ad spend e affiancato +90 studenti 1to1 in Mentor, l\'affiancamento 1to1 pensato per chi fa Meta Ads.</p></div></div>' },
+    { id: 'cta2', name: 'Secondo bottone', note: 'Chi arriva in fondo convinto non deve tornare su da solo.',
+      html: '<button class="lp-btn" type="button" tabindex="-1">Inviami la 1ª Lezione →</button>' }
+  ];
+  const FOOTER = '<div class="lp-footer">[Ragione sociale] - [P.IVA] · Privacy Policy · Cookie Policy</div>';
+
+  // ── Spiegazioni estese (Parte 03) ──
+  const EXPLAIN = {
+    eyebrow: {
+      sub: 'Dichiari subito a chi parli',
+      body: '<p>È la prima riga della pagina. Chi arriva dall\'annuncio deve capire in pochi secondi se la pagina è per lui. Il pubblico va scritto nero su bianco, mai lasciato implicito.</p><p>Una riga sola, testo piccolo in colore accento, senza andare a capo su mobile.</p>',
+      rule: 'Nomina il pubblico, non il prodotto. Mai "per chi vuole crescere".',
+      tpl: 'Per <em>[chi è il tuo cliente]</em> che <em>[cosa vuole o in che situazione è]</em>',
+      note: 'Altri esempi: "Per e-commerce che spendono più di 5k al mese in Meta Ads" · "Per freelance che gestiscono i primi clienti".'
+    },
+    titolo: {
+      sub: 'Conferma che sei nel posto giusto',
+      body: '<p>Il titolo è il nome dell\'offerta. Deve essere lo stesso che la persona ha visto nell\'annuncio: se clicca su "Masterclass Andromeda" e trova un altro nome, pensa di aver sbagliato pagina.</p><p>Corto, con la parola chiave in colore accento. Su desktop sta su una riga, su mobile al massimo due.</p>',
+      rule: 'Stesso nome dell\'annuncio. Una sola parola in evidenza.',
+      tpl: '<em>[Formato]</em> Gratuita <em>[NOME DELL\'OFFERTA]</em>',
+      note: 'Il formato ("Masterclass", "Guida", "Mini-corso") dice subito cosa si riceve; "Gratuita" toglie l\'ultimo dubbio.'
+    },
+    visual: {
+      sub: 'Un\'immagine per l\'offerta, un volto per la fiducia',
+      body: '<p>Il banner rende visibile l\'offerta. Il badge sovrapposto al bordo del banner aggiunge un volto e la credibilità di chi la propone, senza occupare spazio in più.</p><p><strong>Il banner va ritagliato basso e largo</strong> (circa 16:5 su mobile, 4:1 su desktop): un\'immagine alta spinge il form fuori dallo schermo.</p>',
+      rule: 'Banner ritagliato basso. Badge con foto vera, solo il nome e i due numeri più forti.',
+      tpl: 'Foto + <em>[Nome Cognome]</em><br><em>[ruolo]</em> da <em>[anni]</em> · <em>[numero più forte]</em>',
+      note: 'Solo il nome, senza "con" o altre parole davanti.'
+    },
+    sottotitolo: {
+      sub: 'Cosa ricevi e perché ti serve',
+      body: '<p>Il sottotitolo trasforma la curiosità in un motivo per lasciare i dati. Dentro ci sono due cose: il <strong>formato</strong> (cosa ricevi, come e quanto) e il <strong>beneficio</strong> (quale problema risolve).</p><p>Nell\'esempio: formato = "6 lezioni via email"; beneficio = "capire cosa è cambiato e adattare le tue campagne".</p>',
+      rule: 'Una frase sola: formato + beneficio. Testo in bianco, non in grigio.',
+      tpl: '<em>[N]</em> <em>[formato]</em> per capire <em>[il problema che vive oggi]</em> e <em>[cosa saprà fare dopo]</em>.',
+      note: 'Più il problema è specifico, più la frase è credibile.'
+    },
+    form: {
+      sub: 'Il blocco più importante della pagina',
+      body: '<p>Tutto il resto serve a farlo compilare. Tre campi soltanto: ogni campo in più abbassa le iscrizioni. Il telefono serve perché il lead arriva in un CRM che lo usa.</p><p><strong>Il form blocca i dati finti</strong>: un lead falso sporca il CRM e insegna all\'algoritmo di Meta a cercare le persone sbagliate. "La tua <strong>miglior</strong> email" invita a lasciare quella che si legge davvero.</p><div class="err-list"><div><code>dddd test</code> → <span>Inserisci il tuo vero nome e cognome, non dati di prova.</span></div><div><code>06 1234567</code> → <span>Inserisci un numero di cellulare italiano (inizia con 3), non un fisso.</span></div><div><code>347 12</code> → <span>Il numero deve avere 9 o 10 cifre dopo il +39 (es. 347 512 8890).</span></div><div><code>333 333 3333</code> → <span>Questo numero non sembra reale. Inserisci il tuo vero numero di cellulare.</span></div></div>',
+      rule: 'Tre campi. +39 fisso. Errore sotto il campo che dice esattamente cosa correggere.',
+      tpl: 'Nome e Cognome · La tua miglior email · Cellulare <em>(+39 fisso)</em>',
+      note: 'Il placeholder mostra un esempio (Mario Rossi, nome@esempio.com, 347 512 8890).'
+    },
+    cta: {
+      sub: 'Una sola azione, nessun dubbio',
+      body: '<p>Il testo del bottone dice cosa ottieni, non cosa fai: "Inviami la 1ª Lezione" funziona molto meglio di "Invia" o "Iscriviti". Colore accento, a tutta larghezza. Dopo il click mostra "Invio in corso…" e si blocca, così nessuno invia due volte.</p><p>Sotto il bottone, una riga piccola che spegne la paura dello spam e linka la Privacy Policy.</p>',
+      rule: 'Bottone = verbo + cosa ottieni. Sotto, sempre la rassicurazione.',
+      tpl: '<em>[Verbo]</em> <em>[cosa ricevi]</em> →<br><br>Iscrivendoti accetti la Privacy Policy. <em>[promessa anti-spam]</em>. <em>[uscita facile]</em>.',
+      note: 'Verbi che funzionano: Inviami · Ricevi · Scarica · Guarda · Prendi.'
+    },
+    curiosita: {
+      sub: 'Il blocco che fa venire voglia',
+      body: '<p>Ogni punto nomina un problema o un segreto, fa capire che dentro c\'è la risposta, e si ferma. La persona vuole sapere come va a finire: per scoprirlo deve iscriversi.</p><p>Nella landing Andromeda stanno sotto il form, perché sopra serviva spazio per il form. Parlano a chi scrolla per saperne di più.</p>',
+      rule: 'Tre punti. Accenna, non svelare.',
+      tpl: '→ Cosa cambia davvero <em>[nel tema]</em> con <em>[novità]</em><br>→ Perché <em>[cosa succede al lettore]</em> — e cosa controllare prima di <em>[errore comune]</em><br>→ Il <em>[metodo/protocollo]</em> che uso con <em>[chi]</em> per <em>[risultato]</em>',
+      note: ''
+    },
+    numeri: {
+      sub: 'Prove al posto degli aggettivi',
+      body: '<p>Un numero convince più di "esperto". Quattro riquadri, due per riga: numero grande in colore accento, sotto una descrizione breve.</p><p>Solo numeri veri e verificabili: quelli inventati si riconoscono e bruciano la fiducia.</p>',
+      rule: 'Quattro numeri, veri, specifici.',
+      tpl: '<em>[numero]</em> + <em>[cosa rappresenta]</em> × 4',
+      note: 'Idee: budget gestito, anni di esperienza, clienti o studenti seguiti, nicchie, risultati ottenuti.'
+    },
+    programma: {
+      sub: 'Cosa ricevi esattamente',
+      body: '<p>Rende concreta l\'offerta: la persona sa cosa arriverà nella casella email, lezione per lezione. I titoli devono incuriosire come i bullet, meglio se in forma di domanda.</p>',
+      rule: 'Un titolo per ogni contenuto, numerati. Ogni titolo apre una domanda.',
+      tpl: 'A cosa accederai<br>1 · Perché <em>[…]</em>?<br>2 · Come <em>[…]</em>?<br>3 · Le <em>[N]</em> cose che devi smettere di fare <em>[…]</em><br>…',
+      note: ''
+    },
+    bio: {
+      sub: 'Metti una faccia, collega il servizio',
+      body: '<p>Ripete in forma estesa la credibilità del badge, per chi è arrivato in fondo e vuole sapere chi c\'è dietro. È anche il ponte verso il servizio a pagamento: nell\'esempio cita Mentor.</p>',
+      rule: 'Foto vera + nome + due frasi. In fondo alla pagina.',
+      tpl: '<em>[Ruolo]</em> da oltre <em>[anni]</em>. Ho <em>[risultato con numero]</em> e <em>[cosa fai oggi]</em> in <em>[nome del servizio]</em>, <em>[per chi è]</em>.',
+      note: ''
+    },
+    cta2: {
+      sub: 'Riporta al form',
+      body: '<p>Chi ha letto fino in fondo ed è convinto non deve risalire da solo. Stesso testo e stesso stile del primo bottone: al click la pagina torna al form e mette il cursore nel primo campo.</p><p>Sotto, il footer: ragione sociale, partita IVA, Privacy e Cookie Policy.</p>',
+      rule: 'Stesso testo del primo bottone. Porta al form, non a un\'altra pagina.',
+      tpl: '<em>[Verbo]</em> <em>[cosa ricevi]</em> → <em>(scorre al form)</em>',
+      note: ''
+    }
+  };
+
+  const pad = n => String(n).padStart(2, '0');
+
+  // Parte 01: landing dissezionata
+  const dissect = document.getElementById('dissect');
+  let rows = '';
+  BLOCKS.forEach((b, i) => {
+    const right = i % 2 === 1;
+    const first = i === 0 ? ' first' : '';
+    const callout = `<div class="callout"><b>${pad(i + 1)} · ${b.name}</b><span>${b.note}</span></div>`;
+    rows += `<div class="drow">
+      <div class="annot left">${right ? '' : callout}</div>
+      <div class="lblock lp${first}"><a class="num${right ? ' r' : ''}" href="#blocco-${b.id}" aria-label="Vai al blocco ${i + 1}">${pad(i + 1)}</a>${b.html}</div>
+      <div class="annot right">${right ? callout : ''}</div>
+    </div>`;
+  });
+  rows += `<div class="drow"><div class="annot left"></div><div class="lblock lp last">${FOOTER}</div><div class="annot right"></div></div>`;
+  dissect.innerHTML = rows;
+
+  // Parte 02: landing pulita
+  document.getElementById('clean').innerHTML = BLOCKS.map(b => b.html).join('') + FOOTER;
+
+  // Parte 03: blocchi esplosi
+  document.getElementById('explode').innerHTML = BLOCKS.map((b, i) => {
+    const e = EXPLAIN[b.id];
+    return `<div class="ex-row" id="blocco-${b.id}">
+      <div class="ex-body">
+        <div class="ex-num">BLOCCO ${pad(i + 1)}</div>
+        <h3 class="ex-title">${b.name}</h3>
+        <div class="ex-sub">${e.sub}</div>
+        ${e.body}
+        <div class="rule"><b>Regola</b><span>${e.rule}</span></div>
+      </div>
+      <div>
+        <div class="demo lp">${b.html}</div>
+        <div class="tpl"><small>Schema da riempire</small>${e.tpl}</div>
+        ${e.note ? `<p class="tpl-note">${e.note}</p>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+
+  // Copia prompt
+  document.getElementById('copy-btn').addEventListener('click', function () {
+    const text = document.getElementById('prompt').innerText;
+    const done = () => { this.textContent = 'Copiato ✓'; setTimeout(() => this.textContent = 'Copia il prompt', 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done);
+    else { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }
+  });
+</script>
+</body>
+</html>
